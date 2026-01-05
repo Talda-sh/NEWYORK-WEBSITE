@@ -1,0 +1,338 @@
+
+/*CSS pour ma page secrete*/
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Anton&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Pacifico&family=Playwrite+PL:wght@100..400&family=Playwrite+PT:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", serif;
+}
+
+body {
+  background-color: #fff;
+}
+
+/* header {
+  background-color: #240c7a;
+  padding: 20px 8%;
+
+}
+
+header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 10px;
+} */
+
+.logo img{
+  width: 100px;
+  height: auto;
+  margin-left: -20px;
+}
+
+/*Première section */
+.section {
+  display: flex;
+  flex-wrap: wrap; /* Permet aux div de s’adapter sur petit écran */
+  justify-content: center;
+  width: 100%;
+  gap: 20px; /* Ajoute un espace entre les éléments */
+}
+
+/*Section gauche pour les images */
+.section .left {
+  position: relative;
+  width: 700px;
+  height: 500px;
+  margin: 60px;
+  margin-left: -50px;
+}
+
+.section .left img {
+  width: 100%;
+  position: absolute;
+  object-fit: cover;
+  border: 8px solid #fff;
+  box-shadow: 5px 5px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 2rem;
+  transition: 0.5s; /* Garde la transition */
+}
+
+.section .left-image1 {
+  width: 400px;
+  height: 400px;
+}
+
+.section .left-image1:hover {
+  transform: scale(1.1) rotate(10deg);
+}
+
+.section .left-image2 {
+  width: 350px;
+  height: 350px;
+  top: 250px;
+  left: 250px;
+}
+
+.section .left-image2:hover {
+  transform: scale(1.1) rotate(-10deg);
+}
+
+/* Section droite pour le texte*/
+.right {
+  width: 40%;
+  margin: 100px;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.right .text {
+  color: brown;
+  font-weight: bold;
+}
+
+.right h1 {
+  font-size: 35px;
+  font-weight: bold;
+  line-height: 50px;
+}
+
+.right p {
+  color: green;
+  font-size: 15px;
+  width: 100%;
+  max-width: 400px;
+}
+
+/*Lisible sur les mobile */
+@media (max-width: 768px) {
+  .section {
+    flex-direction: column; /* Met les éléments en colonne */
+    align-items: center;
+  }
+
+  .section .left {
+    width: 100%;
+    max-width: 400px; /* Réduit la taille de la section images */
+    height: auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .section .left img {
+    position: relative; /* Change de absolute à relative pour éviter que les images passent sur le texte */
+    width: 100%;
+    max-width: 300px; /* Garde des proportions adaptées */
+    height: auto;
+  }
+
+  .section .left-image2 {
+    top: 0;
+    left: 0;
+  }
+
+  .right {
+    width: 90%;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+
+
+/*Ma deuxième section pour les images*/
+.sect {
+  background-color: burlywood;
+  padding: auto;
+  border-radius: 30px;
+  margin: 100px;
+}
+.h2{
+  text-align: center;
+}
+.carte {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.card {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: scale(1.07);
+}
+
+/* Images */
+.main-image, image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Images en arrière-plan */
+.image {
+  opacity: 0;
+}
+
+.img1 {
+  z-index: 1;
+}
+
+.img2 {
+  z-index: 2;
+}
+
+.main-image {
+  z-index: 3;
+  opacity: 1;
+}
+
+/*Tables des mail enregistré*/
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+  background-color: #f4f4f4;
+}
+h2 {
+  color: #333;
+}
+/* Mode Jour par défaut */
+table {
+  width: 50%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  background-color: white; /* Fond blanc en mode Jour */
+  color: black;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Mode Nuit : Tout le tableau devient sombre */
+body.dark-mode table {
+  background-color: #222;
+  color: white;
+}
+
+/* Style des cellules */
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+/* En-tête du tableau */
+th {
+  background-color: #F4D03F;
+  color: black;
+}
+
+/* Mode Nuit : En-tête sombre */
+body.dark-mode th {
+  background-color: #555;
+  color: white;
+}
+
+/* Couleurs des lignes en mode Jour */
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* Mode Nuit */
+body.dark-mode tr:nth-child(even) {
+  background-color: #444; /* Gris foncé */
+}
+
+body.dark-mode tr:nth-child(odd) {
+  background-color: #333; /* Noir léger */
+}
+
+.delete-btn {
+  background-color: red;
+  color: white;
+  padding: 5px 10px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.delete-btn:hover {
+  background-color: darkred;
+}
+
+/*  Style header pour le mode jour et nuit*/
+
+.header-secret {
+  background-color: crimson; 
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Mode Nuit pour la page secrète */
+body.dark-mode .header-secret {
+  background-color: darkred;
+  color: white;
+}
+
+/*  Bouton de mode jour / nuit */
+
+.toggle-mode {
+  position:relative;
+  top: 10px;
+  right: 20px; /* Coin supérieur droit du header */
+  background: darkgoldenrod;
+  color: black;
+  border: none;
+  padding: 10px 15px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.toggle-mode:hover {
+  background: goldenrod;
+}
+
+/* Mode Nuit pour le bouton */
+body.dark-mode .toggle-mode {
+  background: #444;
+  color: white;
+}
+
+body.dark-mode .toggle-mode:hover {
+  background: #666;
+}
+
+/* Mode Nuit */
+body.dark-mode {
+  background-color: #1e1e1e;
+  color: white;
+}
+
